@@ -1,0 +1,12 @@
+[Unit]
+Description=Master view runner (allowlisted Docker actions over a Unix socket)
+
+[Service]
+# sg: the user manager may predate cg joining the docker group, so take that group explicitly.
+ExecStart=/usr/bin/sg docker -c "exec /usr/bin/python3 %h/ai-stack/runner/runner.py"
+Restart=always
+RestartSec=3
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=default.target
